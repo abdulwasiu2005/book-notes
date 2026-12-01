@@ -2,10 +2,16 @@ import express from "express";
 import bodyParser from "body-parser";
 import pg from "pg";   
 import axios from "axios";
+import ejs from "ejs";
 import "dotenv/config";
+import path from "path";
+import { fileURLToPath } from "url";
 
 const app = express();
 const port = 3000;
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const db = new pg.Client({
   user: process.env.DB_USER,
@@ -18,7 +24,8 @@ const db = new pg.Client({
   },
 });
 
-db.connect();
+app.set("views", path.join(__dirname, "views"));
+app.set("view engine", "ejs");
 
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static("public"));
